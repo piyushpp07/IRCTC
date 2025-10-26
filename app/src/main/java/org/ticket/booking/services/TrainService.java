@@ -17,7 +17,7 @@ public class TrainService {
 
     private final List<Train> trainList;
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private static final String TRAIN_DB_PATH = "src/main/java/org/ticket/booking/localDB/trains.json";
+    private static final String TRAIN_DB_PATH = "app/src/main/java/org/ticket/booking/localDB/trains.json";
 
     public TrainService() throws IOException {
         File trains = new File(TRAIN_DB_PATH);
@@ -100,5 +100,9 @@ public class TrainService {
         } catch (IOException e) {
             System.err.println("Failed to save train list: " + e.getMessage());
         }
+    }
+
+    public List<Train> getAllTrains() {
+        return new ArrayList<>(trainList);
     }
 }

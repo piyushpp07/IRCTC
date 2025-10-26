@@ -4,17 +4,17 @@ import java.util.List;
 public class User {
     private String name;
     private String password;
-    private String hashPassword;
+    private String hashedPassword;
     private List<Ticket> ticketsBooked;
     private String userId;
 
     // No-argument constructor for Jackson
     public User() {}
 
-    public User(String name, String password, String hashPassword, List<Ticket> ticketsBooked, String userId) {
+    public User(String name, String password, String hashedPassword, List<Ticket> ticketsBooked, String userId) {
         this.name = name;
         this.password = password;
-        this.hashPassword = hashPassword;
+        this.hashedPassword = hashedPassword;
         this.ticketsBooked = ticketsBooked;
         this.userId = userId;
     }
@@ -44,11 +44,7 @@ public class User {
     }
 
     public String getHashedPassword() {
-        return hashPassword;
-    }
-
-    public void setHashedPassword(String hashPassword) {
-        this.hashPassword = hashPassword;
+        return hashedPassword;
     }
 
     public String getUserId() {

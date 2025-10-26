@@ -1,6 +1,5 @@
 package org.ticket.booking.services;
 
-import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -10,13 +9,11 @@ import org.ticket.booking.entities.User;
 import org.ticket.booking.util.UserServiceUtil;
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.*;
 
 public class UserBookingService{
 
-    private ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     private List<User> userList;
 
@@ -44,14 +41,12 @@ public class UserBookingService{
         return foundUser.isPresent();
     }
 
-    public Boolean signUp(User user1){
+    public void signUp(User user1){
         try{
             if (userList == null) userList = new ArrayList<>();
             userList.add(user1);
             saveUserListToFile();
-            return Boolean.TRUE;
-        }catch (IOException ex){
-            return Boolean.FALSE;
+        }catch (IOException ignored){
         }
     }
 
@@ -75,32 +70,6 @@ public class UserBookingService{
             }
         } else {
             System.out.println("No user logged in or user not found.");
-        }
-    }
-
-    // Cancel booking - unchanged
-    public Boolean cancelBooking(String ticketId){
-
-        Scanner s = new Scanner(System.in);
-        System.out.println("Enter the ticket id to cancel");
-        ticketId = s.next();
-
-        if (ticketId == null || ticketId.isEmpty()) {
-            System.out.println("Ticket ID cannot be null or empty.");
-            return Boolean.FALSE;
-        }
-
-        String finalTicketId1 = ticketId;  //Because strings are immutable
-        boolean removed = user.getTicketsBooked().removeIf(ticket -> ticket.getTicketId().equals(finalTicketId1));
-
-        String finalTicketId = ticketId;
-        user.getTicketsBooked().removeIf(Ticket -> Ticket.getTicketId().equals(finalTicketId));
-        if (removed) {
-            System.out.println("Ticket with ID " + ticketId + " has been canceled.");
-            return Boolean.TRUE;
-        }else{
-            System.out.println("No ticket found with ID " + ticketId);
-            return Boolean.FALSE;
         }
     }
 
@@ -131,7 +100,7 @@ public class UserBookingService{
             Optional<User> storedUserOpt = userList.stream()
                     .filter(u -> u.getName().equals(this.user.getName()) && UserServiceUtil.checkPassword(this.user.getPassword(), u.getHashedPassword()))
                     .findFirst();
-            if (!storedUserOpt.isPresent()){
+            if (storedUserOpt.isEmpty()){
                 System.out.println("Logged-in user not found in the database.");
                 return Boolean.FALSE;
             }

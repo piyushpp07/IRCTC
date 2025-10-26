@@ -4,6 +4,7 @@
 package org.ticket.booking;
 import org.ticket.booking.entities.Train;
 import org.ticket.booking.entities.User;
+import org.ticket.booking.services.TrainService;
 import org.ticket.booking.services.UserBookingService;
 import org.ticket.booking.util.UserServiceUtil;
 
@@ -13,19 +14,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class App {
+    private static final Logger LOGGER = Logger.getLogger(App.class.getName());
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         System.out.println("Running Train Booking System");
         Scanner scanner = new Scanner(System.in);
         int option = 0;
         UserBookingService userBookingService;
-        try{
+        try {
             userBookingService = new UserBookingService();
-        }catch(IOException ex){
-            System.out.println("There is something wrong");
-            ex.printStackTrace();
+        } catch (IOException ex) {
+            LOGGER.log(Level.SEVERE, "There is something wrong", ex);
             System.out.println("Exception message: " + ex.getMessage());
             return;
         }
@@ -42,8 +45,7 @@ public class App {
             System.out.println("3. Fetch Bookings");
             System.out.println("4. Search Trains");
             System.out.println("5. Book a Seat");
-            System.out.println("6. Cancel my Booking");
-            System.out.println("7. Exit the App");
+            System.out.println("6. Exit the App");
             option = scanner.nextInt();
             switch (option){
                 case 1:
@@ -74,11 +76,11 @@ public class App {
                     System.out.println("Type your source station");
                     String source = scanner.next();
                     System.out.println("Type your destination station");
-                    String dest = scanner.next();
-                    List<Train> trains = userBookingService.getTrains(source, dest);
+                    String destination = scanner.next();
+                    List<Train> trains = userBookingService.getTrains(source, destination);
                     // store last search
                     lastSearchSource = source;
-                    lastSearchDest = dest;
+                    lastSearchDest = destination;
                     if (trains.isEmpty()) {
                         System.out.println("No trains found for the given source and destination.");
                         break;
@@ -134,6 +136,10 @@ public class App {
                          System.out.println("Can't book this seat");
                      }
                      break;
+                case 6:
+                    System.out.println("Exiting the app. Goodbye!");
+                    option = 7; // to exit the loop
+                    break;
                 default:
                     break;
             }
